@@ -312,9 +312,9 @@ function fixos(d){
   if(wd===6){r.push(CAP,["19:00","Culto Evangelístico","MS",""],["19:00","Culto Evangelístico","MA",""],["19:00","Culto Evangelístico","NC",""]); if(n===2)r.push(["—","Conselho Eclesiástico","T","Todo 2º sábado do mês"]);}
   return r;
 }
-const calCompleto=()=>Y===2026&&(M===9||M===10);
+const calCompleto=()=>Y===2026&&(M===9||M===10||M===11);
 function eventosDoDia(d,loc){
-  const l=(Y===2026&&M===9)?(OUT[d]||[]):(Y===2026&&M===10)?(NOV[d]||[]):fixos(d);
+  const l=(Y===2026&&M===9)?(OUT[d]||[]):(Y===2026&&M===10)?(NOV[d]||[]):(Y===2026&&M===11)?(DEZ[d]||[]):fixos(d);
   const k=t=>/\d/.test(t)?t:"0";
   return l.filter(e=>!loc||loc==="todas"||e[2]===loc).slice().sort((a,b)=>k(a[0]).localeCompare(k(b[0])));
 }
@@ -329,6 +329,41 @@ const ESC={
   equipes:{t:"Equipes de evangelismo nas congregações",rows:[["🟡 Amarela", "Líderes: André Lucas e Krisna · Pregadores: Krisna, André Lucas e Ícaro"],["🟤 Marrom", "Líderes: Marlene e Erivaldo · Pregadores: Rejane, Cauã e Ivoneide"],["🔴 Vermelha", "Líderes: Paulo César e Ângela · Pregadores: Paulo César, Wendy Salazar e Daniel Bezerra"],["🟢 Verde", "Líderes: Neurivane e Antônio Marcos · Pregadores: Antônio Marcos, Jerdeson e Isabela"],["🔵 Azul", "Líderes: Raimundo Desidério e esposa · Pregadores: Paulo Bonfim e Raimundo Lima"],["⚪ Branca", "Líderes: Daniel Nascimento e Leila · Pregadores: Daniel Nascimento e Batista Gás"],["Sábado 07/11", "Monte Sião: Azul · Nova Canaã: Verde · Manancial: Branca"],["Sábado 14/11", "Monte Sião: Marrom · Nova Canaã: Amarela · Manancial: Vermelha"],["Sábado 21/11", "Monte Sião: Branca · Nova Canaã: Azul · Manancial: Verde"],["Sábado 28/11", "Monte Sião: Vermelha · Nova Canaã: Marrom · Manancial: Amarela"]]},
 };
 
+
+const DEZ={
+ 4:[["19:30","Confraternização do Ministério de Intercessão","T","Dirigente: Sinara · Residência"]],
+ 5:[["17:00","Treinamento de Capelania Escolar (17h às 20h)","T","Pr. Marcos · Todos os jovens · No templo"],["18:00","Culto Evangelístico","MS","Mensagem: Pr. Neto · Casa Ir. Vencerlau"],["18:00","Culto Evangelístico","MA","Mensagem: Pr. Paulo · Casa Missionária"],["18:00","Culto Evangelístico","NC","Equipe Branca ⚪ · Mensagem: Daniel Nascimento · Casa Ir. Aldo"]],
+ 6:[["09:00","Escola Bíblica Discipuladora","T","Obr. Daniel Bezerra · No templo"],["09:00","Dia de Evangelismo e Visitas","MA",""],["18:00","Culto Evangelístico","T","Mensagem: Pr. Marcos · No templo"]],
+ 7:[["19:30","Confraternização de Homens e Mulheres","T","Líderes · Templo/Anexo"]],
+ 9:[["19:00","Culto de Doutrina","MS","Mensagem: Diác. Raimundo Lima · Casa Ir. Nil"],["19:00","Culto de Doutrina","MA","Mensagem: Ir. Paulo · Casa Missionária"]],
+ 10:[["19:30","Culto de Doutrina","T","Dirigente: Ir. Nilda · Mensagem: Pr. Netto · No templo"]],
+ 11:[["19:00","Encontro de Casais (IBR Timon e Manancial)","T","Daniel e Fran · Casa Missionária"]],
+ 12:[["18:00","Culto Evangelístico","MS","Mensagem: Sem. Ícaro · Casa Ir. Vencerlau"],["18:00","Culto Evangelístico","MA","Mensagem: Diác. Raimundo Lima · Casa Missionária"],["18:00","Culto Evangelístico com Ceia","NC","Mensagem: Sem. Jerdeson · Ir. Salomão"]],
+ 13:[["09:00","Escola Bíblica Discipuladora (9h às 12h)","T","Pr. Netto · No templo"],["09:00","Dia de Evangelismo e Visitas","MA",""],["18:00","Culto com todas as igrejas batistas pelo Dia da Bíblia","T","PIB Timon"],["19:00","Culto de Ação de Graças","T","Pr. Marcos · Residência"]],
+ 15:[["19:30","GRDs","T","Líderes · Nos lares"]],
+ 16:[["19:00","Culto de Doutrina","MS","Mensagem: Pr. Netto · Casa Ir. Vencerlau"],["18:00","Culto de Doutrina","MA","Mensagem: Obr. Daniel Bezerra · Casa Missionária"]],
+ 17:[["19:30","Culto de Doutrina","T","Dirigente: Ir. Cleude · Mensagem: Pr. Marcos · No templo"]],
+ 18:[["09:00","Confraternização do Adolejovem","T","Pr. Netto · Sítio Calango"]],
+ 19:[["19:00","Culto Natalino","MS","Mensagem: Obr. Daniel Bezerra · Casa Ir. Nil · Equipe: Daniel, Batista, Clayton, Marcos, Erivaldo, Bruno"],["19:00","Culto Natalino","MA","Mensagem: Pr. Paulo · Casa Missionária · Equipe: Weligton, Jessy, Ney, Paulo C., Jardielson, Aristeu"],["19:00","Culto Natalino","NC","Mensagem: Pr. Marcos · Casa Ir. Salomão · Equipe: Hildon, R. Desidério, R. Lima, Rivaldo, Evaldo, Daniel N."]],
+ 20:[["09:00","Escola Bíblica Discipuladora","T","Pr. Marcos · No templo"],["09:00","Dia de Evangelismo e Visitas","MA",""],["18:00","Culto Evangelístico","T","Mensagem: Obr. Daniel Bezerra · No templo"]],
+ 24:[["19:30","Culto de Doutrina","T","Dirigente: Ir. Marlene · Mensagem: Pr. Netto · No templo"]],
+ 25:[["—","Natal em Família: não haverá culto, cada família confraternizando em casa","MS",""],["—","Natal em Família: não haverá culto, cada família confraternizando em casa","MA",""]],
+ 26:[["18:00","Culto Evangelístico com Ceia","MS","Mensagem: Pr. Paulo · Ir. Vencerlau"],["18:00","Culto Evangelístico com Ceia","MA","Mensagem: Pr. Marcos · Casa Ir. Francisca"],["18:00","Culto Evangelístico","NC","Mensagem: Pr. Netto · Casa Ir. Aldo"]],
+ 27:[["09:00","Escola Bíblica Discipuladora","T","Paulo Bonfim · No templo"],["18:00","Culto de Natal","T","Pr. Marcos e Eliane · No templo"]],
+ 30:[["19:00","Culto de Gratidão com Jantar de Confraternização","MS","Mensagem: Sem. Jerdeson · Casa Ir. Vencerlau"],["19:00","Culto de Gratidão com Jantar de Confraternização","MA","Mensagem: Sem. Ícaro · Casa Ir. Raimunda"]],
+ 31:[["19:30","Culto de Gratidão com Ceia e Jantar de Confraternização","T","Mensagem: Pr. Marcos · No templo"]]
+};
+const ESC_DEZ={
+  recepcao:{t:"Recepção e acolhimento",rows:[["20/12","Noite: Maria Cecília e Jayane"]]},
+  transito:{t:"Trânsito · O Caminho",rows:[["06/12","Bruno e Rafael"],["10/12","Carmélio e Erivaldo"],["13/12","Hildon e Erinaldo"],["17/12","Nil e Jessy"],["20/12","Jonatas Jun. e Antônio Mar."],["24/12","Paulo B. e Raimundo S."],["27/12","Ney e Rafael"],["31/12","Danielson e Clayton"],["03/01","Nicolas e Cauan"]]},
+  cafe:{t:"Cafezinho da Comunhão",rows:[["06/12","Café: Rejane P. · Chá: Eliane Mar."],["13/12","Café: Fransuely · Chá: Eliane Alencar"],["20/12","Café: Leiliane · Chá: Maria Nun"],["27/12","Café: Ivoneide · Chá: Andréia"],["03/01","Café: Marlene · Chá: Luciana"]]},
+  ebd:{t:"Escola Bíblica Discipuladora",rows:[["06/12","Adultos: Obr. Daniel · Jovens: Sem. Jerdeson"],["13/12","Adultos: Pr. Neto · Jovens: Isabela K."],["20/12","Adultos: Pr. Marcos · Jovens: Pr. Neto"],["27/12","Adultos: Paulo B. · Jovens: Asaf"],["03/01","Adultos: Thiago · Jovens: Sem. Ícaro"]]},
+  capelania:{t:"Capelania Escolar · Monte Sião",rows:[["05/12","Não haverá (treinamento de capelania no templo, 17h)"],["12/12","Não haverá"],["19/12","Não haverá"],["26/12","Não haverá"]]},
+  oracao:{t:"Sala de Oração da Madrugada",rows:[["02/12","Quarta: Pr. Marcos"],["04/12","Sexta: Roberlândia"],["07/12","Segunda: Ant. Marcos"],["09/12","Quarta: Obr. Daniel"],["11/12","Sexta: Sinara"],["14/12","Segunda: Eliane M."],["16/12","Quarta: Rejane P."],["18/12","Sexta: Eliane M."],["21/12","Segunda: Sinara"],["23/12","Quarta: Obr. Daniel"],["25/12","Sexta: Sinara"],["28/12","Segunda: Paulo César"],["30/12","Quarta: Pr. Marcos"]]},
+  homens:{t:"Escalada de oração dos homens · quartas, 21h",rows:[["02/12","Paulo César"],["09/12","Pr. Paulo"],["16/12","Thiago"],["23/12","Ney"],["30/12","Batista"]]},
+  ferias:{t:"Férias e período sabático",rows:[["Pr. Marcos","Férias de 01 a 15/01/2027"],["Obr. Daniel Bezerra","Férias de 26/12/2026 a 20/01/2027"],["Pr. Paulo","Período sabático"]]}
+};
+if(Y===2026&&M===11){delete ESC.infantil;delete ESC.equipes;Object.assign(ESC,ESC_DEZ);}
 /* ---------- Banco de dados (Supabase) ---------- */
 const SB_URL="https://zxawtsxthgxgbuuafrcs.supabase.co", SB_KEY="sb_publishable_bmYbT-Y63vYBNi99FYmwyQ_jCUZtKUH";
 try{localStorage.removeItem("ibr_temp");}catch(_){}
@@ -557,7 +592,7 @@ function telaCantor(){
    <div class="card list">${lst.slice(0,MAX).map(h=>`<button class="link" style="display:flex;gap:.75rem;text-align:left;width:100%;padding:.55rem 0" data-cn="${h[0]}"><b style="min-width:2.4rem">${h[0]}</b><span>${esc(tituloBonito(h[1]))}</span></button>`).join("")||`<p class="small muted">Nenhum hino encontrado.</p>`}</div>
    ${lst.length>MAX?`<p class="small muted">Mostrando os ${MAX} primeiros de ${lst.length}. Digite mais para refinar.</p>`:""}</div></div>`;
 }
-const BUILD="1795697639";
+const BUILD="1796046254";
 let avisoVersao=false;
 async function checarVersao(){
   if(avisoVersao)return;
@@ -857,7 +892,7 @@ function telaAgenda(){
     cells+=`<button class="${c}" data-day="${d}" aria-pressed="${d===state.diaSel}" aria-label="${d} de ${MESES[M]}">${d}</button>`;}
   const evs=eventosDoDia(state.diaSel,state.loc), ani=us.filter(x=>md(x.nasc)[1]===state.diaSel);
   return `<div class="wrap"><div class="section"><span class="eyebrow">Calendário mensal</span><h2 style="text-transform:capitalize">${MESES[M]} ${Y}</h2>
-   ${calCompleto()?`<p class="muted small">${M===9?"“Feliz é a nação que tem Deus como seu Senhor.” Oremos e jejuemos pelo Brasil nas Eleições 2026.":"“Feliz é a nação que tem Deus como seu Senhor.” Nos sábados, cada congregação recebe uma equipe de evangelismo (🔵 azul, 🟢 verde, ⚪ branca, 🟤 marrom, 🟡 amarela, 🔴 vermelha)."}</p>`:`<div class="lock">${icon.star}<span>Programação fixa. O calendário completo do mês é publicado pelo pastor titular na última semana do mês anterior.</span></div>`}
+   ${calCompleto()?`<p class="muted small">${M===11?"“Uma brasa viva, fora do braseiro, tende a esfriar e apagar.” Calendário ministerial de dezembro de 2026.":M===9?"“Feliz é a nação que tem Deus como seu Senhor.” Oremos e jejuemos pelo Brasil nas Eleições 2026.":"“Feliz é a nação que tem Deus como seu Senhor.” Nos sábados, cada congregação recebe uma equipe de evangelismo (🔵 azul, 🟢 verde, ⚪ branca, 🟤 marrom, 🟡 amarela, 🔴 vermelha)."}</p>`:`<div class="lock">${icon.star}<span>Programação fixa. O calendário completo do mês é publicado pelo pastor titular na última semana do mês anterior.</span></div>`}
    <div class="tabs2" role="group" aria-label="Congregação">${[["todas","Todas"],["T","Sede"],["MA","Manancial"],["MS","Monte Sião"],["NC","Nova Canaã"]].map(([k,l])=>`<button data-loc="${k}" aria-pressed="${state.loc===k}">${l}</button>`).join("")}</div>
    <div class="card"><div class="cal">${cells}</div></div>
    <div class="legend"><span><i class="dot" style="background:var(--lagoon)"></i>Culto ou evento</span><span><i class="dot" style="background:var(--sun)"></i>Aniversário</span></div>
@@ -995,9 +1030,9 @@ function telaFinancas(){
   </div></div>`;
 }
 function telaEscalas(){
-  const k=state.escTab, e=ESC[k];
-  const lab={equipes:"Equipes",recepcao:"Recepção",transito:"Trânsito",cafe:"Cafezinho",ebd:"EBD",infantil:"Infantil",capelania:"Capelania",oracao:"Madrugada"};
-  return `<div class="wrap"><div class="section">${voltar()}<span class="eyebrow">Novembro 2026</span><h2>Escalas do mês</h2>
+  const k=ESC[state.escTab]?state.escTab:Object.keys(ESC)[0], e=ESC[k];
+  const lab0={equipes:"Equipes",recepcao:"Recepção",transito:"Trânsito",cafe:"Cafezinho",ebd:"EBD",infantil:"Infantil",capelania:"Capelania",oracao:"Madrugada",homens:"Homens",ferias:"Férias"};const lab=Object.fromEntries(Object.entries(lab0).filter(([x])=>ESC[x]));
+  return `<div class="wrap"><div class="section">${voltar()}<span class="eyebrow" style="text-transform:capitalize">${MESES[M]} ${Y}</span><h2>Escalas do mês</h2>
    <div class="tabs2" role="group" aria-label="Escala">${Object.keys(lab).map(x=>`<button data-esc="${x}" aria-pressed="${k===x}">${lab[x]}</button>`).join("")}</div>
    <h3>${e.t}</h3>
    <div class="card list">${e.rows.map(r=>`<div class="esc"><span class="dt">${r[0]}</span><span class="who">${r[1]}</span></div>`).join("")}</div>
