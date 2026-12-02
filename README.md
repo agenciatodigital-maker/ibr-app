@@ -4,3 +4,4 @@ PWA da igreja: agenda, avisos, devocional, membros, liderança, finanças e foto
 Front-end estático (`index.html`) + Supabase (login, banco e regras de segurança em `schema.sql`).
 
 Publicação: GitHub Pages (branch `main`, raiz). Domínio próprio via arquivo `CNAME`.
+
