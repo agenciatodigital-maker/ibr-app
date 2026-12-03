@@ -329,3 +329,45 @@ grant execute on function public.devo_stats(), public.devo_ver(text), public.dev
 drop policy if exists midia_enviar_membros on storage.objects;
 create policy midia_enviar_membros on storage.objects for insert to authenticated
   with check (bucket_id = 'midia' and public.sou_ativo() and (name like 'doacoes/%' or name like 'indicacoes/%'));
+
+-- v5: equipes de evangelismo e calendário editável (eventos)
+alter table public.registros drop constraint if exists registros_colecao_check;
+alter table public.registros add constraint registros_colecao_check check (colecao in ('devocionais','avisos','visitas','recs','pedidos','albuns','financas','vinculos','servicos','doacoes','equipes','eventos'));
+create or replace function public.pode_escrever(col text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select case col
+    when 'devocionais' then public.meu_papel() in ('admin','colegiado')
+    when 'avisos'      then public.meu_papel() in ('admin','colegiado','lider','comunicacao')
+    when 'albuns'      then public.meu_papel() in ('admin','comunicacao')
+    when 'visitas'     then public.meu_papel() in ('admin','colegiado','lider')
+    when 'financas'    then public.meu_papel() = 'admin'
+    when 'vinculos'    then public.meu_papel() = 'admin'
+    when 'equipes'     then public.meu_papel() = 'admin'
+    when 'eventos'     then public.meu_papel() in ('admin','colegiado')
+    when 'recs'        then public.sou_ativo()
+    when 'pedidos'     then public.sou_ativo()
+    when 'servicos'    then public.sou_ativo()
+    when 'doacoes'     then public.sou_ativo()
+    else false end
+$$;
+drop policy if exists reg_ver on public.registros;
+create policy reg_ver on public.registros for select to authenticated using (
+  public.sou_ativo() and (
+    colecao in ('devocionais','avisos','albuns','financas','servicos','doacoes','equipes','eventos')
+    or (colecao = 'recs' and (dados->>'status' = 'aprovada' or autor = auth.uid() or public.meu_papel() = 'admin'))
+    or (colecao = 'visitas' and public.meu_papel() in ('admin','colegiado','lider'))
+    or (colecao = 'vinculos' and public.meu_papel() = 'admin')
+    or (colecao = 'pedidos' and (
+         public.meu_papel() = 'admin' or autor = auth.uid()
+         or dados->>'destino' = 'igreja'
+         or (dados->>'destino' = 'pastor' and public.meu_papel() = 'colegiado')
+         or (coalesce(dados->>'destino','intercessao') = 'intercessao' and public.em_ministerio('Intercessão'))))
+  )
+);
+-- calendário público (visitantes sem login também veem a agenda)
+drop policy if exists reg_ver_eventos_publico on public.registros;
+create policy reg_ver_eventos_publico on public.registros for select to anon using (colecao = 'eventos');
+grant select on public.registros to anon;
+create index if not exists registros_eventos_data_idx on public.registros ((dados->>'data')) where colecao = 'eventos';
+
+-- carga inicial das 6 equipes e do calendário de dez/2026 feita uma vez pelo SQL Editor (03/12/2026)
